@@ -39,3 +39,17 @@ var tipusok = toltok.Select(t => t.Tipus).Distinct();
 Console.WriteLine($"Előforduló töltőtípusok: {string.Join(", ", tipusok)}");
 Console.WriteLine();
 
+
+Console.WriteLine("2. Top 3 legtöbbet használt töltőállomás:");
+
+var top3 = toltok
+    .OrderByDescending(t => t.NapiToltesDb)
+    .Take(3);
+
+foreach (var tolto in top3)
+{
+    Console.WriteLine(tolto);
+}
+
+Console.WriteLine();
+
