@@ -110,3 +110,18 @@ Console.WriteLine($"Szerepel Szolnok a városok között: {(vanSzolnok ? "Szerep
 
 Console.WriteLine();
 
+
+Console.WriteLine("6. Városonkénti összesítés:");
+
+var csoportok = toltok.GroupBy(t => t.Varos);
+
+foreach (var csoport in csoportok)
+{
+    int darab = csoport.Count();
+    int napiOsszes = csoport.Sum(t => t.NapiToltesDb);
+
+    Console.WriteLine($"- {csoport.Key}: {darab} db állomás | Összes napi töltés: {napiOsszes} db");
+}
+
+Console.WriteLine();
+
