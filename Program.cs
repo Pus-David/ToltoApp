@@ -125,3 +125,15 @@ foreach (var csoport in csoportok)
 
 Console.WriteLine();
 
+
+var uzemeloToltok = toltok
+    .Where(t => t.Uzemel)
+    .OrderBy(t => t.Azonosito)
+    .Select(t => $"{t.Azonosito};{t.Varos};{t.Tipus};{t.TeljesitmenyKW};{t.ArFtKWh}")
+    .ToList();
+
+uzemeloToltok.Insert(0, "Azonosito;Varos;Tipus;TeljesitmenyKW;ArFtKWh");
+
+File.WriteAllLines("uzemelo_toltok.txt", uzemeloToltok);
+
+Console.WriteLine("Az uzemelo_toltok.txt fájl sikeresen elkészült.");
