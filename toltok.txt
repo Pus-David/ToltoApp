@@ -1,0 +1,13 @@
+Azonosito|Varos|Tipus|TeljesitmenyKW|NapiToltesDb|ArFtKWh|Uzemel
+CH-101|Budapest|AC|22|14|180|true
+CH-102|Debrecen|DC|150|22|260|true
+CH-103|Szeged|AC|11|6|165|false
+CH-104|Gyor|HPC|300|19|310|true
+CH-105|Pecs|DC|50|9|240|false
+CH-106|Budapest|HPC|350|28|320|true
+CH-107|Miskolc|AC|22|11|175|true
+CH-108|Debrecen|DC|100|16|250|true
+CH-109|Szeged|HPC|250|12|295|false
+CH-110|Budapest|DC|150|25|265|true
+CH-111|Gyor|AC|22|8|180|true
+CH-112|Pecs|HPC|300|21|305|true
