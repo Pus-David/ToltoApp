@@ -3,10 +3,8 @@ using ToltoApp;
 
 List<Toltoallomas> toltok = new List<Toltoallomas>();
 
-int hibasSorokSzama = 0;
 int szazotvenfelett = 0;
 
-// Beolvasás
 foreach (var sor in File.ReadAllLines("toltok.txt").Skip(1))
 {
     string[] adatok = sor.Split('|');
@@ -42,9 +40,7 @@ Console.WriteLine();
 
 Console.WriteLine("2. Top 3 legtöbbet használt töltőállomás:");
 
-var top3 = toltok
-    .OrderByDescending(t => t.NapiToltesDb)
-    .Take(3);
+var top3 = toltok.OrderByDescending(t => t.NapiToltesDb).Take(3);
 
 foreach (var tolto in top3)
 {
@@ -126,11 +122,7 @@ foreach (var csoport in csoportok)
 Console.WriteLine();
 
 
-var uzemeloToltok = toltok
-    .Where(t => t.Uzemel)
-    .OrderBy(t => t.Azonosito)
-    .Select(t => $"{t.Azonosito};{t.Varos};{t.Tipus};{t.TeljesitmenyKW};{t.ArFtKWh}")
-    .ToList();
+var uzemeloToltok = toltok.Where(t => t.Uzemel).OrderBy(t => t.Azonosito).Select(t => $"{t.Azonosito};{t.Varos};{t.Tipus};{t.TeljesitmenyKW};{t.ArFtKWh}").ToList();
 
 uzemeloToltok.Insert(0, "Azonosito;Varos;Tipus;TeljesitmenyKW;ArFtKWh");
 
