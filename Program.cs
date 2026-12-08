@@ -94,3 +94,19 @@ if (nemUzemeloHPC != null)
 
 Console.WriteLine();
 
+
+Console.WriteLine("5. Logikai vizsgálatok:");
+
+bool van350 = toltok.Any(t => t.TeljesitmenyKW >= 350);
+bool mindenAr150 = toltok.All(t => t.ArFtKWh > 150);
+
+List<string> varosok = toltok.Select(t => t.Varos).Distinct().ToList();
+
+bool vanSzolnok = varosok.Contains("Szolnok");
+
+Console.WriteLine($"Van 350 kW-os töltőállomás: {(van350 ? "Igen" : "Nem")}");
+Console.WriteLine($"Minden töltő ára 150 Ft/kWh feletti: {(mindenAr150 ? "Igen" : "Nem")}");
+Console.WriteLine($"Szerepel Szolnok a városok között: {(vanSzolnok ? "Szerepel" : "Nem szerepel")}");
+
+Console.WriteLine();
+
